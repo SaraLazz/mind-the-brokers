@@ -1,0 +1,8 @@
+{
+  "brokers": 10000,
+  "planned_trials_per_operation_per_broker": 100,
+  "strict_success_threshold": "more than 90 percent = at least 91 successes out of 100",
+  "subscription_and_unsubscription_above_90": 8915,
+  "verified_retained_publications_above_90": 8828,
+  "both_operation_types_above_90_at_the_same_broker": 8820
+}

@@ -1,0 +1,67 @@
+{
+  "name": "SYNTHETIC performance smoke test; not a paper experiment",
+  "status": "synthetic",
+  "delays": {
+    "client_start": {
+      "samples": [
+        0,
+        0.01,
+        0.03,
+        0.05
+      ],
+      "provenance": "synthetic_performance_smoke"
+    },
+    "origin_start": {
+      "constant": 0,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "first_topic_prepare": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "next_topic_prepare": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "connect": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "subscribe_ack": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "unsubscribe_ack": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "publish_ack": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "retained_delivery": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "live_delivery": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "message_check": {
+      "constant": 0.0001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "origin_build": {
+      "constant": 0.0001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "forward_queue": {
+      "constant": 0.001,
+      "provenance": "synthetic_performance_smoke"
+    },
+    "forward_prepare": {
+      "constant": 0.0001,
+      "provenance": "synthetic_performance_smoke"
+    }
+  }
+}

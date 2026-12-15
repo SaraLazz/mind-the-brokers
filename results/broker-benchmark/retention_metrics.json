@@ -1,0 +1,45 @@
+{
+  "baseline_expected": 878428,
+  "baseline_present": 844489,
+  "retrieval_fraction": 0.9613639364865418,
+  "baseline_statuses": {
+    "present": 844489,
+    "unreachable": 8454,
+    "missing": 25208,
+    "subscribe_failed": 277
+  },
+  "all_record_statuses": {
+    "subscribe_failed": 1643,
+    "present": 849359,
+    "unreachable": 8699,
+    "missing": 41902,
+    "not_retained": 399,
+    "unverified": 40
+  },
+  "baseline_age_hours": {
+    "n": 878428,
+    "minimum": 18.84829611111111,
+    "mean": 21.211988282736638,
+    "median": 21.188889444444442,
+    "p95_nearest_rank": 23.466058333333333,
+    "maximum": 23.729258611111113
+  },
+  "baseline_present_age_hours": {
+    "n": 844489,
+    "minimum": 18.84829611111111,
+    "mean": 21.212511291670005,
+    "median": 21.165250277777776,
+    "p95_nearest_rank": 23.46801166666667,
+    "maximum": 23.711187222222225
+  },
+  "brokers_with_baseline": 8868,
+  "brokers_with_all_baseline_present": 8524,
+  "brokers_with_some_baseline_not_retrieved": 344,
+  "brokers_initially_all_100": 4874,
+  "brokers_still_all_100": 4602,
+  "later_present_without_initial_verification": 4870,
+  "elapsed_seconds": 3275.324,
+  "started_at": "2026-11-06T09:51:55.378735+00:00",
+  "finished_at": "2026-11-06T10:46:28.686913+00:00",
+  "all_broker_outcome_completed_is_not_connectivity_proof": true
+}

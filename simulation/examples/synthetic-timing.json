@@ -1,0 +1,20 @@
+{
+  "name": "SYNTHETIC demonstration inputs, NOT calibrated to prototype measurements",
+  "status": "synthetic",
+  "delays": {
+    "client_start": {"samples": [0, 0.5, 1, 2, 4, 8, 12, 20], "provenance": "synthetic_demo"},
+    "origin_start": {"constant": 0, "provenance": "synthetic_demo"},
+    "first_topic_prepare": {"constant": 0.01, "provenance": "synthetic_demo"},
+    "next_topic_prepare": {"constant": 0.01, "provenance": "synthetic_demo"},
+    "connect": {"constant": 0.1, "provenance": "synthetic_demo"},
+    "subscribe_ack": {"constant": 0.05, "provenance": "synthetic_demo"},
+    "unsubscribe_ack": {"constant": 0.05, "provenance": "synthetic_demo"},
+    "publish_ack": {"constant": 0.05, "provenance": "synthetic_demo"},
+    "retained_delivery": {"constant": 0.04, "provenance": "synthetic_demo"},
+    "live_delivery": {"constant": 0.04, "provenance": "synthetic_demo"},
+    "message_check": {"constant": 0.001, "provenance": "synthetic_demo"},
+    "origin_build": {"constant": 0.001, "provenance": "synthetic_demo"},
+    "forward_queue": {"constant": 0.002, "provenance": "synthetic_demo"},
+    "forward_prepare": {"constant": 0.001, "provenance": "synthetic_demo"}
+  }
+}

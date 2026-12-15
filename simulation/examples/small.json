@@ -1,0 +1,18 @@
+{
+  "clients": 100,
+  "brokers": 10,
+  "relay_probability": 0.5,
+  "relay_broker_fraction": 0.5,
+  "topics": 500,
+  "seed": 1001,
+  "welcome_interval": 10.0,
+  "discovery_timeout": 2.0,
+  "publisher_timeout": 120.0,
+  "mqtt_timeout": 10.0,
+  "confirmations": 2,
+  "stability_window": 60.0,
+  "observation_interval": 1.0,
+  "max_time": 3600.0,
+  "max_events": 5000000,
+  "announcement_mode": "welcome_only"
+}
