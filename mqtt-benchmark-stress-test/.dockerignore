@@ -1,0 +1,11 @@
+**
+!broker_benchmark/
+!broker_benchmark/*.py
+!broker_benchmark/*.md
+!broker_benchmark/requirements.txt
+!broker_benchmark/Dockerfile
+!broker_benchmark/compose.yaml
+!broker_benchmark/tests/
+!broker_benchmark/tests/*.py
+!clientb/
+!clientb/tga_generator.py
