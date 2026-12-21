@@ -53,7 +53,53 @@ The archived measurements in `results/prototype/` cover 30 replicas and 3,000 fi
 
 ## Broker Measurements
 
-Section 6.1 reports two measurements on 10,000 public MQTT brokers: subscription cycles with verified message delivery and retained publications with verified retrieval. It also reports a follow-up measurement of retained-message retrieval.
+ **Section 6.1** reports two measurements on 10,000 public MQTT brokers: subscription cycles with verified message delivery and retained publications with verified retrieval. It also reports a follow-up measurement of retained-message retrieval.
+
+[`broker-measurements/`] contains two complementary tools:
+
+- [`publish-subscribe/`] tests 100 subscribe-delivery-unsubscribe cycles on a
+  persistent subscriber connection and 100 retained publications on separate
+  topics.
+- [`retained-check/`] checks whether the same retained messages remain retrievable
+  after a user-chosen interval.
+
+Prepare brokers.txt, then build and run the benchmark:
+
+```bash
+    $env:MQTT_BROKERS_FILE = (Resolve-Path ".\brokers.txt").Path
+
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml build
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml run --rm -T mqtt-benchmark
+```
+
+The default configuration tests 50 brokers concurrently, with 100 publishers per
+broker, one persistent subscriber for the subscription cycles, and a 10-second
+operation timeout. Each campaign uses fresh seeds and retains its published
+messages for the follow-up.
+
+Results are saved under:
+
+    [`broker-measurements/publish-subscribe/results/<RUN_ID>/`]
+
+They include campaign summaries, per-broker operation counts, errors, timing
+measurements, and retained_manifest.json. Preserve the entire run directory for
+the follow-up.
+
+After the desired interval, replace RUN_ID below with the initial campaign
+directory:
+
+```bash
+    docker compose -f broker-measurements/retained-check/compose.yaml build
+
+    docker compose -f broker-measurements/retained-check/compose.yaml run --rm -T mqtt-retained-check --check-retained /source/RUN_ID/retained_manifest.json --all-brokers --broker-workers 50 --connection-threads 256 --timeout 10 --output /results --runtime-root /results
+    ```
+
+The checker verifies payloads and retained flags without refreshing the messages.
+Its results are saved under broker-measurements/retained-check/results/.
+
+The archived measurements are in results/broker-benchmark/. Among 10,000 brokers,
+4,844 completed both tests entirely; the follow-up retrieved 96.14% of initially
+verified retained messages, approximately 19-24 hours later.
 
 ### Results
 
