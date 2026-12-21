@@ -31,6 +31,8 @@ The campaign uses 121 configurations with 30 runs each. Choose a fresh output di
 
 ### Results
 
+The files below contain the results of the 3,630 simulation runs used in the paper.
+
 | File | Contents |
 | --- | --- |
 | [`runs.csv`](results/simulation/runs.csv) | One row per run, including the configuration, outcome, and metrics. |
@@ -41,13 +43,38 @@ The campaign uses 121 configurations with 30 runs each. Choose a fresh output di
 
 The [timing profiles](simulation/profiles/) retain the numerical samples used in the simulations. Broker identifiers were removed from the released profiles, so a new campaign has a different fingerprint from the archived campaign.
 
-## Prototype and broker measurements
+## Prototype Deployment
 
-The prototype used in the paper was adapted from Winner Ozekhome's `winnerozekhome/mqtt-based-botnet` repository. The archived data and analysis scripts cover the measurements in Section 6.
+The prototype used in the paper was adapted from Winner Ozekhome's `winnerozekhome/mqtt-based-botnet` repository. The analysis script recalculates the convergence and path statistics reported in Section 6.3 from the archived measurements.
 
-| Experiment | Archived data | Analysis script |
-| --- | --- | --- |
-| Prototype deployment | [`results/prototype/`](results/prototype/) has 30 replicas and 3,000 client observations. The replica column links the two CSV tables. | [`prototype-analysis/summarize.py`](prototype-analysis/summarize.py) |
-| Broker measurements | [`broker_outcomes.csv`](results/broker-benchmark/broker_outcomes.csv) has 10,000 rows. Each row links the initial connection and operation counts to the retained-message follow-up for the same broker. | [`benchmark-analysis/summarize.py`](benchmark-analysis/summarize.py) |
+### Recalculate the prototype statistics
 
-The archived tables omit broker endpoints and topic identifiers. The prototype tables also omit the original client and run identifiers. The broker benchmark counts a joint success when both operations succeeded in more than 90 of 100 trials at the same broker. The follow-up retrieval fraction uses the initially verified retained messages as its denominator.
+From the repository root, run
+
+```bash
+python3 prototype-analysis/summarize.py
+```
+
+### Results
+
+- [`overlay_replicas.csv`](results/prototype/overlay_replicas.csv) contains one row for each of the 30 prototype runs. All 30 reached steady state.
+- [`overlay_clients.csv`](results/prototype/overlay_clients.csv) contains the 3,000 client observations. The replica column links each observation to its run. The two tables omit the original broker, client, and run identifiers.
+- [`overlay_metrics.json`](results/prototype/overlay_metrics.json) contains the summary statistics.
+
+## Broker Measurements
+
+The analysis script recalculates the benchmark results and the retained-message follow-up reported in Section 6.1 from the archived measurements.
+
+### Recalculate the broker statistics
+
+From the repository root, run
+
+```bash
+python3 benchmark-analysis/summarize.py
+```
+
+### Results
+
+- [`broker_outcomes.csv`](results/broker-benchmark/broker_outcomes.csv) has one anonymized row for each of the 10,000 brokers. Each row links the initial connection and operation counts to the follow-up for the same broker. The table omits broker endpoints and topic identifiers.
+- [`benchmark_metrics.json`](results/broker-benchmark/benchmark_metrics.json) and [`joint_success.json`](results/broker-benchmark/joint_success.json) summarize the benchmark. In 8,820 brokers, both tested operations succeeded in more than 90 of 100 trials.
+- [`retention_metrics.json`](results/broker-benchmark/retention_metrics.json) summarizes the follow-up. The retrieval fraction uses the initially verified retained messages as its denominator.
