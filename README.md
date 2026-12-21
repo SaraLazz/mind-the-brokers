@@ -2,137 +2,144 @@
 
 Reproducibility material for *Mind the Brokers: An MQTT Botnet Model with Topic Generation Algorithms*.
 
-## Simulation
+Unless otherwise specified, paths are relative to the repository root. Archived results used in the paper are stored in `results/`; newly generated outputs are stored separately.
 
-[`simulation/`](simulation/) contains the offline discrete-event simulator used in Section 7 of the paper. It models MQTT operations in virtual time and runs without a network connection or MQTT brokers.
+## 1. Simulation
 
-- **Section 7.2 and Figure 3** report the number of brokers served by active relays and by the C&C, and the number of MQTT hops in paths to clients. All 3,630 simulations reached steady state.
-- **Section 7.3 and Figure 4** report the number of brokers examined in the random-order and greedy intersection analyses. Across all runs, the mean counts were 31.83 for random order and 19.63 for greedy selection.
+[`simulation/`](simulation/) contains the offline discrete-event simulator used in Section 7 of the paper. It models MQTT operations in virtual time and does not require a network connection or MQTT brokers.
 
-### Regenerate the paper figures
+### Requirements
 
-Use Python 3.10 or later with NumPy and Matplotlib. From the repository root, run
+- Python 3.10 or later
+- NumPy and Matplotlib for plotting
+- Linux or WSL for running simulation campaigns
+- Optional: a C++17 compiler and Python development headers for the native event queue
+
+### Running the code
+
+**Regenerate the paper figures.** From the repository root, run:
 
 ```bash
 python3 simulation/plot_paper_results.py results/simulation --output figures
 ```
 
-This command reads the archived campaign summary and writes the panels for Figures 3 and 4 to `figures/`, along with the additional plots exported by the script.
+This command reads the archived campaign summary and exports the panels for Figures 3 and 4, together with additional plots.
 
-### Run a new simulation campaign
-
-From the repository root on Linux or WSL, run
+**Run a new simulation campaign.** From the repository root, run:
 
 ```bash
 python3 simulation/run.py paper --runs-per-configuration 30 --workers 4 --output simulation/output/paper
 ```
 
-The campaign uses 121 configurations with 30 runs each. Choose a fresh output directory for each new campaign. To speed up the runs, optionally build the native event queue first with `python3 simulation/build_native.py`. The build requires a C++17 compiler and Python development headers.
+The campaign covers 121 configurations with 30 runs per configuration. Use a fresh output directory for each new campaign.
+
+Optional: build the native event queue before running the campaign to improve performance.
+
+```bash
+python3 simulation/build_native.py
+```
 
 ### Results
 
-The files below contain the results of the 3,630 simulation runs used in the paper.
+**New outputs**
 
-| File | Contents |
+| Path | Contents |
+| --- | --- |
+| `figures/` | Regenerated paper figures and additional plots. |
+| `simulation/output/paper/` | Results of a new simulation campaign using the output path specified above. |
+
+**Archived results**
+
+The [`results/simulation/`](results/simulation/) directory contains the results of the 3,630 simulation runs used in the paper.
+
+| Path | Contents |
 | --- | --- |
 | [`runs.csv`](results/simulation/runs.csv) | One row per run, including the configuration, outcome, and metrics. |
 | [`aggregated.csv`](results/simulation/aggregated.csv) | Summary statistics for each of the 121 configurations. |
 | [`campaign.json`](results/simulation/campaign.json) | Campaign completion and convergence counts. |
-| [`run-records.tar.gz`](results/simulation/run-records.tar.gz) | Original simulation records, campaign specification, and configuration table. The records retain their original checksums. |
+| [`run-records.tar.gz`](results/simulation/run-records.tar.gz) | Original simulation records, campaign specification, and configuration table, with original checksums retained. |
 | [`figures/`](results/simulation/figures/) | The six simulation panels used in the paper. |
+
+**Key findings**
+
+- **Section 7.2 (Figure 3):** All 3,630 simulations reached steady state. The results describe broker coverage and MQTT path lengths.
+- **Section 7.3 (Figure 4):** The mean number of examined brokers was 31.83 for random-order selection and 19.63 for greedy selection.
 
 The [timing profiles](simulation/profiles/) retain the numerical samples used in the simulations. Broker identifiers were removed from the released profiles, so a new campaign has a different fingerprint from the archived campaign.
 
-## Prototype Deployment
+## 2. Prototype Deployment
 
-The prototype used in the paper was adapted from [Winner Ozekhome's MQTT botnet research repository](https://github.com/winnerozekhome/mqtt-based-botnet). Section 6.3 evaluates whether clients can establish paths from the controller, including paths through relays.
+[`prototype-deployment/`](prototype-deployment/) contains the prototype evaluated in Section 6.3 of the paper. It was adapted from Winner Ozekhome's MQTT botnet research repository. The experiment evaluates client connectivity and the role of relays in the resulting paths.
 
-prototype-deployment/ contains the prototype used for the 30 experimental
-replicas. It evaluates autonomous discovery of paths from clientc to clientb
-nodes, directly or through relays.
+### Requirements
 
-Prepare prototype-brokers.txt containing exactly 10 brokers to retain the same
-broker set across replicas. Run:
+- PowerShell and Docker
+- An isolated, authorized test environment with dedicated MQTT brokers
 
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prototype-deployment\run_30_publish_only.ps1 -Replicas 30 -DiscoveryMode full -BrokersFile .\prototype-brokers.txt
+### Running the code
 
-The script builds Docker automatically. Use -Replicas 1 for an initial trial.
+The prototype's experiment harness is located in `prototype-deployment/`. For a controlled replication:
 
-Each replica uses 100 clientb + 1 clientc, relay probability 0.5, relay broker
-fraction 0.5, and 500 TGA candidates per broker. Welcomes are generated every
-10 seconds; publisher timeout is 120 seconds, required stability is 60 seconds,
-and the experiment limit is 3,600 seconds. The campaign uses publish-only mode
-and fresh seeds.
+1. Prepare an isolated test network using brokers dedicated to the experiment.
+2. Review the prototype configuration and ensure that all components are restricted to that network.
+3. Validate a small-scale trial before considering a larger authorized experiment.
+4. Preserve the generated campaign directory for subsequent analysis.
 
-Outputs are saved under:
-
-    prototype-deployment/overlay_experiment/results/campaign-*/
-
-They include the campaign's replicas.csv, logs, and per-run configurations,
-reports, client tables, discovery statistics, connection errors and resource
-measurements.
-
-The archived results are in results/prototype/: 30/30 replicas converged, with
-75.57% of final paths passing through relays. In that campaign, traffic flowed
-through four of the ten configured brokers.
+Do not deploy the prototype against public or third-party brokers. The archived results below can be inspected without running or deploying the prototype.
 
 ### Results
 
-The archived measurements in `results/prototype/` cover 30 replicas and 3,000 final client paths. All 30 replicas reached steady state. Of the 3,000 paths, 2,267 (75.57%) included a relay. Four of the ten brokers carried traffic in the campaign.
+**New outputs**
 
-## Broker Measurements
+| Path | Contents |
+| --- | --- |
+| `prototype-deployment/overlay_experiment/results/campaign-*/` | Campaign-level `replicas.csv` and logs, as well as per-run configurations, reports, client tables, discovery statistics, connection errors, and resource measurements. |
 
- **Section 6.1** reports two measurements on 10,000 public MQTT brokers: subscription cycles with verified message delivery and retained publications with verified retrieval. It also reports a follow-up measurement of retained-message retrieval.
+**Archived results**
 
-[`broker-measurements/`] contains two complementary tools:
+The archived measurements used in the paper are available in [`results/prototype/`](results/prototype/).
 
-- [`publish-subscribe/`] tests 100 subscribe-delivery-unsubscribe cycles on a
-  persistent subscriber connection and 100 retained publications on separate
-  topics.
-- [`retained-check/`] checks whether the same retained messages remain retrievable
-  after a user-chosen interval.
+**Key findings (Section 6.3)**
 
-Prepare brokers.txt, then build and run the benchmark:
+- All 30 experimental replicas reached steady state.
+- Of the 3,000 final client paths, 2,267 (75.57%) included a relay.
+- Four of the ten configured brokers carried traffic during the archived campaign.
 
-```bash
-    $env:MQTT_BROKERS_FILE = (Resolve-Path ".\brokers.txt").Path
+## 3. Broker Measurements
 
-    docker compose -f broker-measurements/publish-subscribe/compose.yaml build
-    docker compose -f broker-measurements/publish-subscribe/compose.yaml run --rm -T mqtt-benchmark
-```
+[`broker-measurements/`](broker-measurements/) contains the two complementary measurement tools used in Section 6.1 of the paper:
 
-The default configuration tests 50 brokers concurrently, with 100 publishers per
-broker, one persistent subscriber for the subscription cycles, and a 10-second
-operation timeout. Each campaign uses fresh seeds and retains its published
-messages for the follow-up.
+- [`publish-subscribe/`](broker-measurements/publish-subscribe/): measures verified MQTT message delivery and retained-message retrieval.
+- [`retained-check/`](broker-measurements/retained-check/): checks whether previously verified retained messages remain retrievable after a chosen interval, without refreshing them.
 
-Results are saved under:
+### Requirements
 
-    [`broker-measurements/publish-subscribe/results/<RUN_ID>/`]
+- Docker and Docker Compose
+- MQTT brokers owned by the experimenter or explicitly authorized for testing
 
-They include campaign summaries, per-broker operation counts, errors, timing
-measurements, and retained_manifest.json. Preserve the entire run directory for
-the follow-up.
+### Running the code
 
-After the desired interval, replace RUN_ID below with the initial campaign
-directory:
+The two measurement stages are configured separately in their respective directories.
 
-```bash
-    docker compose -f broker-measurements/retained-check/compose.yaml build
+1. **Initial benchmark:** within an authorized lab environment, configure the publish-subscribe benchmark for the dedicated test brokers. Keep the generated run directory, including `retained_manifest.json`.
+2. **Retained-message follow-up:** after the desired interval, use the retained-check component with the corresponding manifest to evaluate whether the original messages remain retrievable. Retain the follow-up output for comparison.
 
-    docker compose -f broker-measurements/retained-check/compose.yaml run --rm -T mqtt-retained-check --check-retained /source/RUN_ID/retained_manifest.json --all-brokers --broker-workers 50 --connection-threads 256 --timeout 10 --output /results --runtime-root /results
-    ```
-
-The checker verifies payloads and retained flags without refreshing the messages.
-Its results are saved under broker-measurements/retained-check/results/.
-
-The archived measurements are in results/broker-benchmark/. Among 10,000 brokers,
-4,844 completed both tests entirely; the follow-up retrieved 96.14% of initially
-verified retained messages, approximately 19-24 hours later.
+Keep measurement traffic within the agreed test scope and limits. To examine the published findings without generating network traffic, use the archived results below.
 
 ### Results
 
-The archived measurements in `results/broker-benchmark/` cover both the initial benchmark and the follow-up.
+**New outputs**
 
-- **Initial benchmark.** 4,844 brokers completed all trials in both tests. At 8,820 brokers, more than 90% of the trials succeeded in each test.
-- **Retained-message follow-up.** 844,489 of 878,428 initially verified messages (96.14%) were retrieved again. The follow-up started about 18 hours after the initial campaign ended. At the time of each check, the corresponding message was about 19 to 24 hours old.
+| Path | Contents |
+| --- | --- |
+| `broker-measurements/publish-subscribe/results/<RUN_ID>/` | Initial campaign summaries, per-broker operation counts, errors, timing measurements, and `retained_manifest.json`. |
+| `broker-measurements/retained-check/results/` | Results of the retained-message follow-up. |
+
+**Archived results**
+
+The archived measurements used in the paper are available in [`results/broker-benchmark/`](results/broker-benchmark/) and cover both the initial benchmark and the follow-up.
+
+**Key findings (Section 6.1)**
+
+- **Initial benchmark:** Of 10,000 brokers in the archived measurements, 4,844 completed all trials in both tests. At 8,820 brokers, more than 90% of the trials succeeded in each test.
+- **Retained-message follow-up:** 844,489 of 878,428 initially verified messages (96.14%) were retrieved again. The follow-up started about 18 hours after the initial campaign ended. At the time of each check, the corresponding message was approximately 19–24 hours old.
