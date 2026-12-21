@@ -1,4 +1,25 @@
 {
+  "run_id": "20261105T100959Z-1a76404f77a7406d837856f4e374af9c",
+  "settings": {
+    "publishers": 100,
+    "cycles": 100,
+    "subscriber_workers": 1,
+    "subscriber_connect_attempts": 5,
+    "subscriber_retry_delay": 10.0,
+    "connect_concurrency": 20,
+    "timeout": 10.0,
+    "broker_timeout": 900,
+    "unsubscribe_window": 0,
+    "cycle_delay": 0,
+    "topic_length": 40,
+    "topic_levels": 4,
+    "verify_batch_size": 10,
+    "payload_bytes": 256,
+    "connection_failure_limit": 10,
+    "keep_retained": true
+  },
+  "broker_workers": 50,
+  "connection_threads": 256,
   "statuses": {
     "passed": 4844,
     "partial": 4181,

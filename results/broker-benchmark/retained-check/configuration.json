@@ -1,6 +1,9 @@
 {
-  "experiment": "retained-check",
   "mode": "retained_check",
+  "run_id": "check-20261106T095218Z-b3945e8c879440229c8aff9240957242",
+  "started_at": "2026-11-06T09:51:55.378735+00:00",
+  "source_run_id": "20261105T100959Z-1a76404f77a7406d837856f4e374af9c",
+  "source_manifest": "/results/20261105T100959Z-1a76404f77a7406d837856f4e374af9c/retained_manifest.json",
   "brokers": 10000,
   "broker_workers": 50,
   "timeout": 10.0,

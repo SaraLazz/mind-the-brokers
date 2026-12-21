@@ -7,6 +7,122 @@
   "unique_broker_sets": 1,
   "source_versions": 1,
   "all_sources_match_current_prototype": true,
+  "broker_set": [
+    "103.163.95.99",
+    "146.59.105.77",
+    "175.121.223.97",
+    "182.52.47.26",
+    "211.108.71.44",
+    "221.176.249.78",
+    "35.200.33.50",
+    "39.115.84.15",
+    "39.123.157.11",
+    "92.158.249.124"
+  ],
+  "broker_preflight": {
+    "221.176.249.78": {
+      "TimeoutError: connection or SUBACK timeout": 30
+    },
+    "39.115.84.15": {
+      "usable": 30
+    },
+    "211.108.71.44": {
+      "usable": 30
+    },
+    "35.200.33.50": {
+      "usable": 30
+    },
+    "175.121.223.97": {
+      "usable": 30
+    },
+    "182.52.47.26": {
+      "usable": 30
+    },
+    "103.163.95.99": {
+      "usable": 30
+    },
+    "146.59.105.77": {
+      "usable": 30
+    },
+    "92.158.249.124": {
+      "TimeoutError: connection or SUBACK timeout": 30
+    },
+    "39.123.157.11": {
+      "usable": 30
+    }
+  },
+  "broker_activity": {
+    "103.163.95.99": {
+      "connection_success": 1536,
+      "subscribe_ack": 83222,
+      "publish_ack": 27168,
+      "relay_forward": 25003,
+      "application_receive": 26851
+    },
+    "146.59.105.77": {
+      "connection_success": 1502,
+      "subscribe_ack": 96330,
+      "publish_ack": 26444,
+      "relay_forward": 24279,
+      "application_receive": 24962
+    },
+    "175.121.223.97": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    },
+    "182.52.47.26": {
+      "connection_success": 1562,
+      "subscribe_ack": 88727,
+      "publish_ack": 26729,
+      "relay_forward": 24564,
+      "application_receive": 25034
+    },
+    "211.108.71.44": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    },
+    "221.176.249.78": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    },
+    "35.200.33.50": {
+      "connection_success": 1573,
+      "subscribe_ack": 78784,
+      "publish_ack": 27751,
+      "relay_forward": 25586,
+      "application_receive": 27096
+    },
+    "39.115.84.15": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    },
+    "39.123.157.11": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    },
+    "92.158.249.124": {
+      "connection_success": 0,
+      "subscribe_ack": 0,
+      "publish_ack": 0,
+      "relay_forward": 0,
+      "application_receive": 0
+    }
+  },
   "direct": 733,
   "indirect": 2267,
   "indirect_fraction": 0.7556666666666667,
@@ -52,11 +168,19 @@
     "7": 2
   },
   "effective_brokers": [
-    "[redacted]",
-    "[redacted]",
-    "[redacted]",
-    "[redacted]"
+    "103.163.95.99",
+    "146.59.105.77",
+    "182.52.47.26",
+    "35.200.33.50"
   ],
+  "transport_error_brokers": {
+    "175.121.223.97": 16899,
+    "211.108.71.44": 15738,
+    "39.123.157.11": 15863,
+    "92.158.249.124": 16373,
+    "39.115.84.15": 16582,
+    "221.176.249.78": 16291
+  },
   "transport_error_phases": {
     "connack": 65082,
     "tcp_connect": 32664
@@ -64,6 +188,12 @@
   "transport_error_types": {
     "TimeoutError: MQTT CONNACK timeout": 65082,
     "TimeoutError: timed out": 32664
+  },
+  "controller_protocol_errors": {
+    "175.121.223.97": 1179,
+    "211.108.71.44": 1179,
+    "39.115.84.15": 1179,
+    "39.123.157.11": 1180
   },
   "application_and_transport_events": {
     "process_started": 3030,

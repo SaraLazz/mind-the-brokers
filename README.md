@@ -45,37 +45,19 @@ The [timing profiles](simulation/profiles/) retain the numerical samples used in
 
 ## Prototype Deployment
 
-The prototype used in the paper was adapted from Winner Ozekhome's `winnerozekhome/mqtt-based-botnet` repository. The analysis script recalculates the convergence and path statistics reported in Section 6.3 from the archived measurements.
-
-### Recalculate the prototype statistics
-
-From the repository root, run
-
-```bash
-python3 prototype-analysis/summarize.py
-```
+The prototype used in the paper was adapted from [Winner Ozekhome's MQTT botnet research repository](https://github.com/winnerozekhome/mqtt-based-botnet). Section 6.3 evaluates whether clients can establish paths from the controller, including paths through relays.
 
 ### Results
 
-- [`overlay_replicas.csv`](results/prototype/overlay_replicas.csv) contains one row for each of the 30 prototype runs. All 30 reached steady state.
-- [`overlay_clients.csv`](results/prototype/overlay_clients.csv) contains the 3,000 client observations. The replica column links each observation to its run. The two tables omit the original broker, client, and run identifiers.
-- [`overlay_metrics.json`](results/prototype/overlay_metrics.json) contains the summary statistics.
+The archived measurements in `results/prototype/` cover 30 replicas and 3,000 final client paths. All 30 replicas reached steady state. Of the 3,000 paths, 2,267 (75.57%) included a relay. Four of the ten brokers carried traffic in the campaign.
 
 ## Broker Measurements
 
-The analysis script recalculates the benchmark results and the retained-message follow-up reported in Section 6.1 from the archived measurements.
-
-### Recalculate the broker statistics
-
-From the repository root, run
-
-```bash
-python3 benchmark-analysis/summarize.py
-```
+Section 6.1 reports two measurements on 10,000 public MQTT brokers: subscription cycles with verified message delivery and retained publications with verified retrieval. It also reports a follow-up measurement of retained-message retrieval.
 
 ### Results
 
-- [`publish-subscribe/broker_outcomes.csv`](results/broker-benchmark/publish-subscribe/broker_outcomes.csv) contains the initial connection and operation counts for the 10,000 brokers.
-- [`retained-check/broker_outcomes.csv`](results/broker-benchmark/retained-check/broker_outcomes.csv) contains the retained-message follow-up for the same brokers. The tables share an anonymous `broker_id`; broker endpoints and topic identifiers are omitted.
-- [`benchmark_metrics.json`](results/broker-benchmark/publish-subscribe/benchmark_metrics.json) and [`joint_success.json`](results/broker-benchmark/publish-subscribe/joint_success.json) summarize the benchmark. In 8,820 brokers, both tested operations succeeded in more than 90 of 100 trials.
-- [`retention_metrics.json`](results/broker-benchmark/retained-check/retention_metrics.json) summarizes the follow-up. The retrieval fraction uses the initially verified retained messages as its denominator.
+The archived measurements in `results/broker-benchmark/` cover both the initial benchmark and the follow-up.
+
+- **Initial benchmark.** 4,844 brokers completed all trials in both tests. At 8,820 brokers, more than 90% of the trials succeeded in each test.
+- **Retained-message follow-up.** 844,489 of 878,428 initially verified messages (96.14%) were retrieved again. The follow-up started about 18 hours after the initial campaign ended. At the time of each check, the corresponding message was about 19 to 24 hours old.
