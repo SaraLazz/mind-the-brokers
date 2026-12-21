@@ -47,6 +47,35 @@ The [timing profiles](simulation/profiles/) retain the numerical samples used in
 
 The prototype used in the paper was adapted from [Winner Ozekhome's MQTT botnet research repository](https://github.com/winnerozekhome/mqtt-based-botnet). Section 6.3 evaluates whether clients can establish paths from the controller, including paths through relays.
 
+prototype-deployment/ contains the prototype used for the 30 experimental
+replicas. It evaluates autonomous discovery of paths from clientc to clientb
+nodes, directly or through relays.
+
+Prepare prototype-brokers.txt containing exactly 10 brokers to retain the same
+broker set across replicas. Run:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prototype-deployment\run_30_publish_only.ps1 -Replicas 30 -DiscoveryMode full -BrokersFile .\prototype-brokers.txt
+
+The script builds Docker automatically. Use -Replicas 1 for an initial trial.
+
+Each replica uses 100 clientb + 1 clientc, relay probability 0.5, relay broker
+fraction 0.5, and 500 TGA candidates per broker. Welcomes are generated every
+10 seconds; publisher timeout is 120 seconds, required stability is 60 seconds,
+and the experiment limit is 3,600 seconds. The campaign uses publish-only mode
+and fresh seeds.
+
+Outputs are saved under:
+
+    prototype-deployment/overlay_experiment/results/campaign-*/
+
+They include the campaign's replicas.csv, logs, and per-run configurations,
+reports, client tables, discovery statistics, connection errors and resource
+measurements.
+
+The archived results are in results/prototype/: 30/30 replicas converged, with
+75.57% of final paths passing through relays. In that campaign, traffic flowed
+through four of the ten configured brokers.
+
 ### Results
 
 The archived measurements in `results/prototype/` cover 30 replicas and 3,000 final client paths. All 30 replicas reached steady state. Of the 3,000 paths, 2,267 (75.57%) included a relay. Four of the ten brokers carried traffic in the campaign.
