@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!requirements.txt
+!retained_check/
+!retained_check/*.py

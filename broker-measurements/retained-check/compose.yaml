@@ -1,0 +1,21 @@
+services:
+  mqtt-retained-check:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    stop_grace_period: 180s
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - type: bind
+        source: ${MQTT_SOURCE_RESULTS_DIR:-../publish-subscribe/results}
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MQTT_CHECK_RESULTS_DIR:-./results}
+        target: /results
