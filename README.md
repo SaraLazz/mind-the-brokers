@@ -75,6 +75,7 @@ python3 benchmark-analysis/summarize.py
 
 ### Results
 
-- [`broker_outcomes.csv`](results/broker-benchmark/broker_outcomes.csv) has one anonymized row for each of the 10,000 brokers. Each row links the initial connection and operation counts to the follow-up for the same broker. The table omits broker endpoints and topic identifiers.
-- [`benchmark_metrics.json`](results/broker-benchmark/benchmark_metrics.json) and [`joint_success.json`](results/broker-benchmark/joint_success.json) summarize the benchmark. In 8,820 brokers, both tested operations succeeded in more than 90 of 100 trials.
-- [`retention_metrics.json`](results/broker-benchmark/retention_metrics.json) summarizes the follow-up. The retrieval fraction uses the initially verified retained messages as its denominator.
+- [`publish-subscribe/broker_outcomes.csv`](results/broker-benchmark/publish-subscribe/broker_outcomes.csv) contains the initial connection and operation counts for the 10,000 brokers.
+- [`retained-check/broker_outcomes.csv`](results/broker-benchmark/retained-check/broker_outcomes.csv) contains the retained-message follow-up for the same brokers. The tables share an anonymous `broker_id`; broker endpoints and topic identifiers are omitted.
+- [`benchmark_metrics.json`](results/broker-benchmark/publish-subscribe/benchmark_metrics.json) and [`joint_success.json`](results/broker-benchmark/publish-subscribe/joint_success.json) summarize the benchmark. In 8,820 brokers, both tested operations succeeded in more than 90 of 100 trials.
+- [`retention_metrics.json`](results/broker-benchmark/retained-check/retention_metrics.json) summarizes the follow-up. The retrieval fraction uses the initially verified retained messages as its denominator.

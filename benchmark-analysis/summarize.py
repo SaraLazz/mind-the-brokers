@@ -7,12 +7,39 @@ import json
 from pathlib import Path
 
 
-def summarize(path):
+def _read_csv(path):
     with path.open(newline="", encoding="utf-8") as file:
-        rows = [
+        return [
             {key: int(value) for key, value in row.items()}
             for row in csv.DictReader(file)
         ]
+
+
+def _read_rows(path):
+    if path.is_file():
+        return _read_csv(path)
+    legacy_csv = path / "broker_outcomes.csv"
+    if legacy_csv.is_file():
+        return _read_csv(legacy_csv)
+    initial = _read_csv(path / "publish-subscribe/broker_outcomes.csv")
+    followup = _read_csv(path / "retained-check/broker_outcomes.csv")
+    initial_ids = {row["broker_id"] for row in initial}
+    followup_by_id = {row["broker_id"]: row for row in followup}
+    if len(initial_ids) != len(initial) or len(followup_by_id) != len(followup):
+        raise ValueError("Duplicate anonymous broker_id in the measurement tables")
+    if initial_ids != set(followup_by_id):
+        raise ValueError("Initial and follow-up tables refer to different brokers")
+    rows = []
+    for row in initial:
+        later = followup_by_id[row["broker_id"]]
+        if row["retained_verified"] != later["retained_verified"]:
+            raise ValueError("Initial retained baseline does not match the follow-up")
+        rows.append({**row, **later})
+    return rows
+
+
+def summarize(path):
+    rows = _read_rows(path)
 
     cycles = Counter(row["cycles_ok"] for row in rows)
     retained = Counter(row["retained_verified"] for row in rows)
@@ -72,4 +99,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=default_data)
     args = parser.parse_args()
-    print(json.dumps(summarize(args.data / "broker_outcomes.csv"), indent=2))
+    print(json.dumps(summarize(args.data), indent=2))

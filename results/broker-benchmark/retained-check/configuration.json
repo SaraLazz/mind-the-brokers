@@ -1,0 +1,10 @@
+{
+  "experiment": "retained-check",
+  "mode": "retained_check",
+  "brokers": 10000,
+  "broker_workers": 50,
+  "timeout": 10.0,
+  "connection_threads": 256,
+  "delete_retained": false,
+  "republishes_messages": false
+}
