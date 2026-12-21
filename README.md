@@ -29,7 +29,7 @@ python3 simulation/run.py paper --runs-per-configuration 30 --workers 4 --output
 
 The campaign uses 121 configurations with 30 runs each. Choose a fresh output directory for each new campaign. To speed up the runs, optionally build the native event queue first with `python3 simulation/build_native.py`. The build requires a C++17 compiler and Python development headers.
 
-### Archived simulation results
+### Results
 
 | File | Contents |
 | --- | --- |
