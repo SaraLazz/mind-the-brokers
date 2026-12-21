@@ -1,3 +1,0 @@
-requests
-cryptography
-paho-mqtt>=2,<3

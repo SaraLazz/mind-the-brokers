@@ -1,8 +1,0 @@
-{
-  "source_run": "20261103T155923Z-e94841e5f6c04e2cab7b96aca72a83e7",
-  "source_file": "results/results/20261103T155923Z-e94841e5f6c04e2cab7b96aca72a83e7/brokers_passed.txt",
-  "source_sha256": "56e122c0d2318ae2ba4b70acda174ac9015385bd9eafabb346e0a014e897c233",
-  "extracted_count": 1356,
-  "port": 1883,
-  "selection": "All brokers classified as passed in the source benchmark campaign; not a current availability guarantee."
-}
