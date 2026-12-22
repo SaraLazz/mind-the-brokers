@@ -69,23 +69,34 @@ The [timing profiles](simulation/profiles/) retain the numerical samples used in
 
 ## 2. Prototype Deployment
 
-[`prototype-deployment/`](prototype-deployment/) contains the prototype evaluated in Section 6.3 of the paper. It was adapted from Winner Ozekhome's MQTT botnet research repository. The experiment evaluates client connectivity and the role of relays in the resulting paths.
+[`prototype-deployment/`](prototype-deployment/) contains the prototype evaluated in Section 6.3 of the paper. It was adapted from [Winner Ozekhome's MQTT botnet research repository](https://github.com/winnerozekhome/mqtt-based-botnet). The experiment evaluates client connectivity and the role of relays in the resulting paths.
 
 ### Requirements
 
-- PowerShell and Docker
-- An isolated, authorized test environment with dedicated MQTT brokers
+- Docker
 
 ### Running the code
 
-The prototype's experiment harness is located in `prototype-deployment/`. For a controlled replication:
+Prepare prototype-brokers.txt containing exactly 10 brokers to retain the same
+broker set across replicas. Run:
 
-1. Prepare an isolated test network using brokers dedicated to the experiment.
-2. Review the prototype configuration and ensure that all components are restricted to that network.
-3. Validate a small-scale trial before considering a larger authorized experiment.
-4. Preserve the generated campaign directory for subsequent analysis.
+```bash
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prototype-deployment\run_30_publish_only.ps1 -Replicas 30 -DiscoveryMode full -BrokersFile .\prototype-brokers.txt
+```
 
-Do not deploy the prototype against public or third-party brokers. The archived results below can be inspected without running or deploying the prototype.
+The script builds Docker automatically. Use -Replicas 1 for an initial trial.
+
+Each replica uses 100 clientb + 1 clientc, relay probability 0.5, relay broker
+fraction 0.5, and 500 TGA candidates per broker. Welcomes are generated every
+10 seconds; publisher timeout is 120 seconds, required stability is 60 seconds,
+and the experiment limit is 3,600 seconds. The campaign uses publish-only mode
+and fresh seeds.
+
+Outputs are saved under: [`prototype-deployment/overlay_experiment/results/campaign-*/`]
+
+They include the campaign's replicas.csv, logs, and per-run configurations,
+reports, client tables, discovery statistics, connection errors and resource
+measurements.
 
 ### Results
 
