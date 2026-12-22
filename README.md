@@ -129,12 +129,38 @@ The archived measurements used in the paper are available in [`results/prototype
 
 ### Running the code
 
-The two measurement stages are configured separately in their respective directories.
+Prepare brokers.txt, then build and run the benchmark:
 
-1. **Initial benchmark:** within an authorized lab environment, configure the publish-subscribe benchmark for the dedicated test brokers. Keep the generated run directory, including `retained_manifest.json`.
-2. **Retained-message follow-up:** after the desired interval, use the retained-check component with the corresponding manifest to evaluate whether the original messages remain retrievable. Retain the follow-up output for comparison.
+```bash
+    $env:MQTT_BROKERS_FILE = (Resolve-Path ".\brokers.txt").Path
 
-Keep measurement traffic within the agreed test scope and limits. To examine the published findings without generating network traffic, use the archived results below.
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml build
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml run --rm -T mqtt-benchmark
+```
+
+The default configuration tests 50 brokers concurrently, with 100 publishers per
+broker, one persistent subscriber for the subscription cycles, and a 10-second
+operation timeout. Each campaign uses fresh seeds and retains its published
+messages for the follow-up.
+
+Results are saved under: [`broker-measurements/publish-subscribe/results/<RUN_ID>/`]
+
+They include campaign summaries, per-broker operation counts, errors, timing
+measurements, and retained_manifest.json. Preserve the entire run directory for
+the follow-up.
+
+After the desired interval, replace RUN_ID below with the initial campaign
+directory:
+
+```bash
+    docker compose -f broker-measurements/retained-check/compose.yaml build
+
+    docker compose -f broker-measurements/retained-check/compose.yaml run --rm -T mqtt-retained-check --check-retained /source/RUN_ID/retained_manifest.json --all-brokers --broker-workers 50 --connection-threads 256 --timeout 10 --output /results --runtime-root /results
+```
+
+The checker verifies payloads and retained flags without refreshing the messages.
+Its results are saved under [`broker-measurements/retained-check/results/`].
+
 
 ### Results
 
