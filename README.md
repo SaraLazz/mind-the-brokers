@@ -69,23 +69,34 @@ The [timing profiles](simulation/profiles/) retain the numerical samples used in
 
 ## 2. Prototype Deployment
 
-[`prototype-deployment/`](prototype-deployment/) contains the prototype evaluated in Section 6.3 of the paper. It was adapted from Winner Ozekhome's MQTT botnet research repository. The experiment evaluates client connectivity and the role of relays in the resulting paths.
+[`prototype-deployment/`](prototype-deployment/) contains the prototype evaluated in Section 6.3 of the paper. It was adapted from [Winner Ozekhome's MQTT botnet research repository](https://github.com/winnerozekhome/mqtt-based-botnet). The experiment evaluates client connectivity and the role of relays in the resulting paths.
 
 ### Requirements
 
-- PowerShell and Docker
-- An isolated, authorized test environment with dedicated MQTT brokers
+- Docker
 
 ### Running the code
 
-The prototype's experiment harness is located in `prototype-deployment/`. For a controlled replication:
+Prepare prototype-brokers.txt containing exactly 10 brokers to retain the same
+broker set across replicas. Run:
 
-1. Prepare an isolated test network using brokers dedicated to the experiment.
-2. Review the prototype configuration and ensure that all components are restricted to that network.
-3. Validate a small-scale trial before considering a larger authorized experiment.
-4. Preserve the generated campaign directory for subsequent analysis.
+```bash
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prototype-deployment\run_30_publish_only.ps1 -Replicas 30 -DiscoveryMode full -BrokersFile .\prototype-brokers.txt
+```
 
-Do not deploy the prototype against public or third-party brokers. The archived results below can be inspected without running or deploying the prototype.
+The script builds Docker automatically. Use -Replicas 1 for an initial trial.
+
+Each replica uses 100 clientb + 1 clientc, relay probability 0.5, relay broker
+fraction 0.5, and 500 TGA candidates per broker. Welcomes are generated every
+10 seconds; publisher timeout is 120 seconds, required stability is 60 seconds,
+and the experiment limit is 3,600 seconds. The campaign uses publish-only mode
+and fresh seeds.
+
+Outputs are saved under: [`prototype-deployment/overlay_experiment/results/campaign-*/`]
+
+They include the campaign's replicas.csv, logs, and per-run configurations,
+reports, client tables, discovery statistics, connection errors and resource
+measurements.
 
 ### Results
 
@@ -115,16 +126,41 @@ The archived measurements used in the paper are available in [`results/prototype
 ### Requirements
 
 - Docker and Docker Compose
-- MQTT brokers owned by the experimenter or explicitly authorized for testing
 
 ### Running the code
 
-The two measurement stages are configured separately in their respective directories.
+Prepare brokers.txt, then build and run the benchmark:
 
-1. **Initial benchmark:** within an authorized lab environment, configure the publish-subscribe benchmark for the dedicated test brokers. Keep the generated run directory, including `retained_manifest.json`.
-2. **Retained-message follow-up:** after the desired interval, use the retained-check component with the corresponding manifest to evaluate whether the original messages remain retrievable. Retain the follow-up output for comparison.
+```bash
+    $env:MQTT_BROKERS_FILE = (Resolve-Path ".\brokers.txt").Path
 
-Keep measurement traffic within the agreed test scope and limits. To examine the published findings without generating network traffic, use the archived results below.
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml build
+    docker compose -f broker-measurements/publish-subscribe/compose.yaml run --rm -T mqtt-benchmark
+```
+
+The default configuration tests 50 brokers concurrently, with 100 publishers per
+broker, one persistent subscriber for the subscription cycles, and a 10-second
+operation timeout. Each campaign uses fresh seeds and retains its published
+messages for the follow-up.
+
+Results are saved under: [`broker-measurements/publish-subscribe/results/<RUN_ID>/`]
+
+They include campaign summaries, per-broker operation counts, errors, timing
+measurements, and retained_manifest.json. Preserve the entire run directory for
+the follow-up.
+
+After the desired interval, replace RUN_ID below with the initial campaign
+directory:
+
+```bash
+    docker compose -f broker-measurements/retained-check/compose.yaml build
+
+    docker compose -f broker-measurements/retained-check/compose.yaml run --rm -T mqtt-retained-check --check-retained /source/RUN_ID/retained_manifest.json --all-brokers --broker-workers 50 --connection-threads 256 --timeout 10 --output /results --runtime-root /results
+```
+
+The checker verifies payloads and retained flags without refreshing the messages.
+Its results are saved under [`broker-measurements/retained-check/results/`].
+
 
 ### Results
 
