@@ -115,7 +115,6 @@ The archived measurements used in the paper are available in [`results/prototype
 ### Requirements
 
 - Docker and Docker Compose
-- MQTT brokers owned by the experimenter or explicitly authorized for testing
 
 ### Running the code
 
